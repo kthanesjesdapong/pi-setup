@@ -34,7 +34,3 @@ A setup prompt for the [Pi coding agent](https://pi.dev). You hand `GUIDE.md` to
 ## Privacy
 
 Nothing in this repository names a person or a company, and the guide tells the agent to keep it that way. Your answers are saved to `setup-answers.local.md`, which Git ignores. Your instructions file lives in your Pi profile, not here. Before you push, run `git status` and check that nothing personal is staged.
-
-## On a work machine
-
-Check that your employer allows AI coding agents, and which model providers and accounts you may use, before you run the guide. The agent asks about this first and stops if you are not sure.
