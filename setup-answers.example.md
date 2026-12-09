@@ -28,14 +28,17 @@ Last updated: <date>
 
 | Topic | Answer |
 | --- | --- |
+| Setup depth (minimal, standard, full) | |
 | Install in place, separate profile, or merge | |
 | Providers | |
+| Subscription or API key, per provider | |
 | Default model, or let the agent recommend | |
 | Default reasoning level | |
 | Project trust | |
 | Extra-usage warning | |
 | Extensions chosen | |
-| Packages chosen | |
+| Packages chosen, and pinned versions | |
+| Background tasks features (`PI_BG_FEATURES`) | |
 | Integrations chosen | |
 | Instructions imported from | |
 | Shortcut changes | |
