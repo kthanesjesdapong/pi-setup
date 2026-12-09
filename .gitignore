@@ -1,0 +1,17 @@
+# Saved interview answers and local notes hold personal and company details
+setup-answers.*.md
+!setup-answers.example.md
+*.local.md
+
+# Credentials and local Pi state must never be committed
+auth.json
+mcp-auth.json
+mcp-oauth/
+trust.json
+.env
+.env.*
+*.pem
+*.key
+
+# OS noise
+.DS_Store

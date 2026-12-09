@@ -1,0 +1,39 @@
+# Pi setup
+
+A setup prompt for the [Pi coding agent](https://pi.dev). You hand `GUIDE.md` to a coding agent, and it interviews you, inspects your machine, and installs only what you approve. It works on a personal or a work machine.
+
+## Quick start
+
+1. Clone this repository.
+2. If Pi is not installed yet, install it (see "Installing Pi" in `GUIDE.md`) or use another coding agent for the first run.
+3. Start your agent in this folder and say:
+
+   ```text
+   Follow GUIDE.md to set up Pi for me. Interview me first, run the three review
+   passes, and change nothing until I approve the plan.
+   ```
+
+## What the agent does
+
+1. **Detects** your OS, shell, Node manager, network settings, and any existing Pi install. Read-only.
+2. **Interviews** you about your machine, models, preferences, extensions, packages, and integrations.
+3. **Runs three review passes** and asks you about each finding: anything that belongs to someone else, anything that conflicts with what you already have, and anything brand new.
+4. **Shows one plan** and waits for your approval.
+5. **Installs** only what the plan lists, then walks through a checklist with you.
+
+## What is in here
+
+| File | Purpose |
+| --- | --- |
+| `GUIDE.md` | The prompt and its reference material |
+| `setup-answers.example.md` | Template for saved answers |
+| `.gitignore` | Keeps your answers and any credentials out of Git |
+| `bundle/` (optional) | Ready-made extension source, skills, or templates, if you add them |
+
+## Privacy
+
+Nothing in this repository names a person or a company, and the guide tells the agent to keep it that way. Your answers are saved to `setup-answers.local.md`, which Git ignores. Your instructions file lives in your Pi profile, not here. Before you push, run `git status` and check that nothing personal is staged.
+
+## On a work machine
+
+Check that your employer allows AI coding agents, and which model providers and accounts you may use, before you run the guide. The agent asks about this first and stops if you are not sure.
