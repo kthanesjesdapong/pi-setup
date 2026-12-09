@@ -44,6 +44,15 @@ Last updated: <date>
 | Shortcut changes | |
 | Shell startup changes approved | |
 
+## Context
+
+| Reading | Value |
+| --- | --- |
+| Baseline, before setup | |
+| Final, after setup | |
+| Lines in the global `AGENTS.md` | |
+| Switched off with `pi config` | |
+
 ## Tooling map
 
 How it was gathered: <scan, told, or both>

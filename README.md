@@ -21,6 +21,8 @@ A setup prompt for the [Pi coding agent](https://pi.dev). You hand `GUIDE.md` to
 4. **Runs three review passes** and asks you about each finding: anything that belongs to someone else, anything that conflicts with what you already have, and anything brand new.
 5. **Shows one plan** and waits for your approval.
 6. **Installs** only what the plan lists, then walks through a checklist with you.
+7. **Keeps it lean.** It measures what the setup adds to every request, keeps your instructions file short, and switches off what you will not use.
+8. **Shows you how to grow it.** Pi is meant to be shaped by use, so the agent ends by showing you how to have Pi build what you find missing.
 
 ## What is in here
 

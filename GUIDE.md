@@ -4,7 +4,7 @@ A setup prompt for the Pi coding agent that fits itself to the person who runs i
 
 This file contains no personal or company details, and running it should not add any. Your answers are saved in a separate file that Git ignores.
 
-**What was checked.** On 2026-12-09, against the Pi docs at `docs.pi.dev` (Pi 1.8.0): install commands, the `pi` CLI, built-in slash commands, setting names and defaults, project trust, environment variables, the `mcp.json` format, keybindings, skills, codemode, the model pickers, and the extension API. The four packages were checked against their own READMEs on the npm registry, and the Atlassian and Slack MCP endpoints against those vendors' docs. **Not verified:** the custom extensions. They are described from a setup captured on Pi 1.5.0, and no source code ships with this guide. Versions move quickly, so the agent must still confirm anything it is about to rely on against `pi --help` and the current docs.
+**What was checked.** On 2026-12-09, against the Pi docs at `docs.pi.dev` (Pi 1.8.0): install commands, the `pi` CLI, built-in slash commands, setting names and defaults, project trust, environment variables, the `mcp.json` format, keybindings, skills, prompt templates, sessions, interactive usage, codemode, the model pickers, and the extension API. The four packages were checked against their own READMEs on the npm registry, and the Atlassian and Slack MCP endpoints against those vendors' docs. **Not verified:** the custom extensions. They are described from a setup captured on Pi 1.5.0, and no source code ships with this guide. Versions move quickly, so the agent must still confirm anything it is about to rely on against `pi --help` and the current docs.
 
 ## How to use
 
@@ -39,6 +39,7 @@ You are setting up Pi for the person who invoked you. This guide is a menu, not 
 10. **Stay inside the ask.** Do not enable an integration, send a message, or sign in to anything on the person's behalf.
 11. **Stop on failure.** If a step fails, stop and report what happened. Do not retry with `sudo`, a force flag, or a workaround that is not in the approved plan.
 12. **Look only where you said you would.** Before scanning the machine for tools, say what you will look at and get a yes. Collect names and versions, never file contents or secrets, and keep what you find on the machine.
+13. **Protect the context.** Whatever loads on every turn costs the person on every turn. Carry out the steps in "Keeping context small" as you go, not as an afterthought.
 
 ### Variables
 
@@ -130,6 +131,7 @@ Ask about each group. Skip anything already answered in `ANSWERS_FILE`. Offer "u
 - Is there an existing instructions file to import, here or in another agent harness?
 - Draft the "Tools", "Code", and "Git and reviews" sections from the tooling map, and show the draft for correction instead of asking the person to write them.
 - Ask about what a map cannot show: communication style, when to ask before acting, review habits, and anything the agent must never do.
+- Keep the global file to about one screen. Anything specific to one tool or one kind of task goes into a skill or a prompt template instead (see "Keeping context small").
 
 **K. Keyboard**
 - Show the shortcut table in Part 2. Check each shortcut against the terminal found in tooling discovery and against OS bindings, and flag any clash.
@@ -163,7 +165,7 @@ Write one plan that lists, in order: every command you will run, every file you 
 
 Run only what the approved plan lists.
 
-1. **Pi.** Keep an existing install. Install only if Pi is missing.
+1. **Pi.** Keep an existing install. Install only if Pi is missing. Then take the context baseline described in "Keeping context small".
 2. **Profile.** Create `AGENT_DIR` if needed, with mode `700`.
 3. **Settings.** Merge the person's choices into `settings.json`. Keep every key already there. Write only keys that differ from Pi's defaults.
 4. **Instructions.** Write `AGENTS.md` from the interview and any import the person approved.
@@ -171,15 +173,18 @@ Run only what the approved plan lists.
 6. **Packages.** Install the approved ones with one method.
 7. **Login.** Ask the person to sign in to each provider with `/login` or `pi auth login <provider>`. Then propose the default model, the cycle list, and the naming model from the live catalog, and write them once the person agrees.
 8. **Integrations.** Add approved MCP entries as disabled. The person enables and signs in to each.
-9. **Save.** Update `ANSWERS_FILE` with the final answers and the date.
+9. **Context check.** Finish the steps in "Keeping context small": list what each package and extension registered, switch off what the person will not use, and take the final reading.
+10. **Save.** Update `ANSWERS_FILE` with the final answers, the context readings, and the date.
 
 ### Phase 5. Verify and hand over
 
 Run the first-run checklist in Part 2 with the person. Then give a short summary: what was installed, what was skipped and why, what is disabled until they sign in, where backups are, and how to undo it.
 
+Finish with two short walkthroughs, a few sentences each and not a lecture: the table in "How Pi is meant to be used", and the loop in "Growing the setup yourself". The setup is a starting point, and the person should leave knowing how to change it.
+
 ### Running the guide again
 
-Load `ANSWERS_FILE`, run Phase 0 again, and report only what changed since the last run: a new Pi version, a renamed setting, a package update, a file the person edited by hand. Ask only the questions that are new or whose saved answer no longer fits. The same rules apply: plan first, approval second.
+Load `ANSWERS_FILE`, run Phase 0 again, and report only what changed since the last run: a new Pi version, a renamed setting, a package update, a file the person edited by hand. Ask only the questions that are new or whose saved answer no longer fits. Then ask which packages, extensions, skills, and integrations the person has not used since the last run, and propose removing them. The same rules apply: plan first, approval second.
 
 ---
 
@@ -548,6 +553,86 @@ codemode habits; when to use background tasks or subagents>
 
 With the `agents-imports` extension, the file can pull in others through `@~/path` imports. That keeps work rules in their own file, separate from personal ones. Run `/reload` after editing.
 
+### Keeping context small
+
+Pi's core is small on purpose: a short system prompt and a few tools, so the model's attention and the person's money go to the task. Everything this setup adds that loads on every turn takes from that: instructions, tool definitions, and skill descriptions. This is a large setup, so the agent sets it up to stay lean. These are steps to carry out, not advice to pass along.
+
+**During setup**
+
+1. **Take a baseline.** Before adding anything, start a fresh session and note what `/session` reports about the session and its token use. Do the same at the end, and show the person both. If the installed version does not report this, say so and skip the comparison. Do not invent numbers.
+2. **Keep the global `AGENTS.md` to about one screen**, roughly 40 lines. It holds only rules that apply to nearly every task. If the draft runs longer, move material out as in step 3 and show the person what moved.
+3. **Put specifics where they load on demand.**
+   - Instructions for one tool or one kind of task become a skill. Pi sees a skill's short description up front and loads the body only when it is relevant.
+   - A request the person repeats becomes a prompt template. It costs nothing until it is run.
+   - A skill the person only ever runs by name gets `disable-model-invocation: true`, which limits it to its `/skill:name` command.
+4. **Leave MCP exposure at the default.** `codemode` keeps tool schemas out of the first request. Do not set `direct` unless the person asks. Servers the person does not use daily stay `enabled: false`.
+5. **Switch off what will not be used.** After installing packages and extensions, list the tools and commands each one registered, ask which the person expects to use, and turn the rest off with `pi config`. For the background tasks package, set `PI_BG_FEATURES` to the features they chose.
+6. **Leave the system prompt alone.** `SYSTEM.md` replaces Pi's system prompt and `APPEND_SYSTEM.md` adds to it, and both load on every turn. Create neither unless the person asks.
+7. **Write it down.** Record the baseline, the final figure, and what was switched off in `ANSWERS_FILE`.
+
+**Habits to hand over**
+
+- Start a new task with `/new`. Take a side quest on a branch with `/tree`, then come back.
+- Run `/compact` when a session gets long.
+- `!command` runs a command and sends its output to the model. `!!command` runs it without sending the output.
+- Ask for large output to be saved to a file and summarized, instead of printed into the conversation.
+- Every few weeks, run this guide again and remove what went unused.
+
+### How Pi is meant to be used
+
+Pi describes itself as a minimal, extensible harness to adapt to your own workflow. A few mechanics do most of the work. Walk the person through these at hand-over, briefly.
+
+| To do this | Use |
+| --- | --- |
+| Adjust the task while Pi is working | Type and press `Enter`. The message is delivered once the current response and its tool calls finish. |
+| Queue more work for after the task | Type and press `Alt+Enter` |
+| Take queued messages back | `Alt+Up` |
+| Stop the current task | `Escape` |
+| Add a file to the prompt | `@`, then `Tab` to complete the path |
+| Run a shell command yourself | `!command`, or `!!command` to keep the output from the model |
+| Go back to an earlier point without losing work | `/tree`. Pi keeps the branch you leave and can summarize it into the one you enter. |
+| Split an alternative into its own session | `/fork` from an earlier message, or `/clone` for a copy of the current state |
+| Find a session later | `/name` it, then `/resume` |
+| Shrink a long conversation | `/compact` |
+| Save or pass on a session | `/export`. Review it first: sessions can contain file contents and credentials. |
+
+Three habits from experienced Pi users are worth passing on, whatever packages are installed:
+
+- **Plans in files.** Ask for a plan as a Markdown file in the repository. It can be edited, reviewed, and kept with the code.
+- **Side quests on branches.** When a tool breaks mid-task, fix it on a branch of the session tree and return, so the main thread stays clean.
+- **Fresh eyes from a fresh session.** For a second opinion, start a new session with only the context that matters.
+
+### Growing the setup yourself
+
+A Pi setup is meant to keep changing. When something is missing, the person asks Pi to build it. Explain this loop at hand-over:
+
+1. **Notice the friction** during real work.
+2. **Pick the smallest mechanism that fixes it.** This is Pi's own order:
+
+   | Need | Mechanism |
+   | --- | --- |
+   | A standing rule for a folder or for everything | A line in `AGENTS.md` |
+   | A prompt you keep retyping | A prompt template |
+   | Instructions and supporting files for one kind of task | A skill |
+   | A new tool, command, shortcut, or event handler | An extension |
+   | Several of these, shared across machines or people | A Pi package |
+
+3. **Ask Pi to build it.** For an extension or skill, tell Pi to read the matching page of its own docs first and to show the code. Do it on a branch of the session so the detour does not fill the main conversation.
+4. **Load it** with `/reload` and try it on real work.
+5. **Keep it, change it, or delete it.** Remove what does not earn its place.
+
+A prompt template is the cheapest of these to try. A file at `AGENT_DIR/prompts/review.md` becomes the `/review` command:
+
+```markdown
+---
+description: Review staged git changes
+argument-hint: "[focus]"
+---
+Review the staged changes. Focus on ${1:-correctness, security, and error handling}.
+```
+
+When someone else's extension looks useful, prefer pointing Pi at its source and asking for a version that fits, over installing it unread. Either way, read what you install: extensions run with your permissions.
+
 ### On a work machine
 
 - **Policy first.** Confirm that the agent, the providers, and the accounts are allowed before installing anything.
@@ -615,6 +700,7 @@ Check only what the person chose to install.
 - `/subagents-doctor` reports a healthy install.
 - `pi mcp list` shows only servers the person intentionally enabled.
 - `/hotkeys` lists the chosen shortcuts, and each one works in the person's terminal.
+- The context baseline and the final reading are both recorded in `ANSWERS_FILE`.
 - `git status` in this repository shows no personal file staged or tracked.
 
 A clean install does not prove that paid model requests, OAuth scopes, or external systems work. Test each integration under the person's own account before relying on it.
