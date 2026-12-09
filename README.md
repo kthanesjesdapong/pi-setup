@@ -16,10 +16,11 @@ A setup prompt for the [Pi coding agent](https://pi.dev). You hand `GUIDE.md` to
 ## What the agent does
 
 1. **Detects** your OS, shell, Node manager, network settings, and any existing Pi install. Read-only.
-2. **Interviews** you about your machine, models, preferences, extensions, packages, and integrations.
-3. **Runs three review passes** and asks you about each finding: anything that belongs to someone else, anything that conflicts with what you already have, and anything brand new.
-4. **Shows one plan** and waits for your approval.
-5. **Installs** only what the plan lists, then walks through a checklist with you.
+2. **Learns your tooling.** With your permission it scans for the tools you use (names and versions only, never secrets), or you can just tell it. It also asks about your team's systems: code host, tracker, chat, CI, observability, and so on.
+3. **Interviews** you about models, preferences, extensions, packages, and integrations, using what it learned.
+4. **Runs three review passes** and asks you about each finding: anything that belongs to someone else, anything that conflicts with what you already have, and anything brand new.
+5. **Shows one plan** and waits for your approval.
+6. **Installs** only what the plan lists, then walks through a checklist with you.
 
 ## What is in here
 

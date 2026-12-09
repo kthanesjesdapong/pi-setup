@@ -44,6 +44,34 @@ Last updated: <date>
 | Shortcut changes | |
 | Shell startup changes approved | |
 
+## Tooling map
+
+How it was gathered: <scan, told, or both>
+
+| Tool | Category | Found by | How Pi will use it | Access | Status |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+"How Pi will use it" is one of: a line in `AGENTS.md`, a setting, a skill, an MCP server, or nothing. "Access" is none, read-only, or read and write.
+
+## Work ecosystem
+
+| Category | Product | Agent may reach it | Employer allows it | CLI or config on this machine |
+| --- | --- | --- | --- | --- |
+| Code host and review | | | | |
+| Issue tracker | | | | |
+| Docs and wiki | | | | |
+| Team chat | | | | |
+| CI and CD | | | | |
+| Build system and build insights | | | | |
+| Package and artifact registry | | | | |
+| Cloud and runtime platform | | | | |
+| Observability | | | | |
+| Feature flags | | | | |
+| Data warehouse and BI | | | | |
+| Access | | | | |
+| Incidents and on-call | | | | |
+
 ## Review findings and decisions
 
 | Pass | Finding | Decision |
